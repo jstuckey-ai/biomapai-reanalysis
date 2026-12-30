@@ -1,0 +1,25 @@
+acc,title,n,strategy,source
+PRJNA940635,Comparison of T-cell Receptor Diversity of people with Myalg,304,WGS,GENOMIC
+PRJNA878603,Multi-omics of host-microbiome interactions in short- and lo,238,WGS,METAGENOMIC
+PRJNA751448,gut microbiome of Myalgic Encephlomyelitis/Chronic Fatigue S,197,WGS,METAGENOMIC
+PRJNA944738,Sex-Dependent Transcriptional Changes in response to stress ,187,RNA-Seq,TRANSCRIPTOMIC
+PRJNA1246570,Circulating cell-free RNA signatures for the characterizatio,168,RNA-Seq,TRANSCRIPTOMIC
+PRJNA702086,Intestinal bacterial microbiota in Chronic Fatigue Syndrome/,104,AMPLICON,METAGENOMIC
+PRJEB13092,Reduced diversity and altered composition of the gut microbi,88,AMPLICON,METAGENOMIC
+PRJNA702047,Salivary bacterial microbiota in Chronic Fatigue Syndrome/My,79,AMPLICON,METAGENOMIC
+PRJEB23827,Eukaryotes in the gut microbiota in Myalgic Encephalomyeliti,64,AMPLICON,METAGENOMIC
+PRJEB61661,IgG-Seq of severe myalgic encephalomyelitis patients and mat,30,WGA,METAGENOMIC
+PRJNA1115138,Transcriptional reprogramming primes CD8+ T cells towards ex,28,RNA-Seq,TRANSCRIPTOMIC
+PRJNA1115196,Transcriptional reprogramming primes CD8+ T cells towards ex,22,ATAC-seq,GENOMIC
+PRJNA1302776,Precision Medicine Study of Post-Exertional Malaise epigenet,21,Bisulfite-Seq,GENOMIC
+PRJNA643579,Changes in the Epigenetic Landscape of Myalgic Encephalomyel,20,Bisulfite-Seq,GENOMIC
+PRJNA1262962,Comparing DNA methylation landscapes of peripheral blood fro,15,Bisulfite-Seq,GENOMIC
+PRJNA701322,Dynamic Epigenetic Changes during a Relapse and Recovery Cyc,13,Bisulfite-Seq,GENOMIC
+PRJEB106130,Genetic background of myalgic encephalomyelitis/chronic fati,4,WXS,GENOMIC
+PRJNA1450064,PTPRN2 hypomethylation and PHB2-modulated miR-153-3p maturat,0,,
+PRJNA659027,Genome-epigenome interactions associated with Myalgic Enceph,0,,
+PRJNA1055468,Deep phenotyping of Post-infectious Myalgic Encephalomyeliti,0,,
+PRJNA1055458,Deep phenotyping of Post-infectious Myalgic Encephalomyeliti,0,,
+PRJNA594654,Assessing diagnosis value of miRNA from PBMCs and EVs in Mya,0,,
+PRJNA436126,Identification of Myalgic Encephalomyelitis/Chronic Fatigue ,0,,
+PRJNA1551743,MicroRNA Signatures Distinguish POTS with and without Myalgi,0,,

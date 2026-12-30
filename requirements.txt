@@ -1,0 +1,12 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+tensorflow>=2.16
+catboost
+lightgbm
+xgboost
+torch
+pyreadr
+openpyxl

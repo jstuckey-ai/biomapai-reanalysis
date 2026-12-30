@@ -1,0 +1,20 @@
+# downloaded data - every script fetches its own
+cohort_data/
+biomapai_input/
+cmd_data/
+metab_data/
+pacs_meta/
+*.rda
+*.sqlite3
+cmd_curation_samples.csv
+cmd_sample_metadata.csv
+pacs_runs.tsv
+
+# logs and scratch
+*_log.txt
+*.log
+both_done.flag
+__pycache__/
+*.pyc
+venv/
+.DS_Store
