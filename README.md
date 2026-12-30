@@ -216,6 +216,9 @@ reaches 0.81. So selection over a large search explains most of the gap — it
 moves the expected result from ~0.59 to ~0.77 — but not all of it. This
 reanalysis does not reproduce 0.81, and says so.
 
+Training AUC does replicate: 0.843 against the paper's 0.86, compared
+like-for-like on LASSO. The gap is in test performance alone.
+
 ![AUC distribution](selection_bias_gse293840.png)
 
 Full write-up: [REPORT_GSE293840.md](REPORT_GSE293840.md).

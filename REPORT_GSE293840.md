@@ -100,7 +100,13 @@ Wald test (PyDESeq2) that the paper's "base mean" language implies.
 | Fits reaching >= 0.81 | **0 of 1,300** | 1 of 1,274 |
 | Fits reaching >= 0.78 | 0 | — |
 | Fits reaching >= 0.75 | 11 | 6 |
-| Mean training AUC | 0.922 | 0.839 |
+| Mean training AUC, LASSO only | 0.843 | 0.839 |
+
+(The 13-family mean training AUC is 0.922, but that averages families such as
+random forest that reach 1.0 on training data, so it is not comparable with the
+paper's single-model figure. The LASSO-only row is the like-for-like one. The
+1,274-fit t-test search did not record training AUC; its 0.839 comes from a
+LASSO-only run over the same 100 splits.)
 
 **The authoritative row is the DESeq2 one.** Over 1,300 fits with the selection
 method the paper actually used, nothing reaches 0.81 and the maximum is 0.774.
@@ -117,34 +123,39 @@ fixed settings, which would widen its effective search; it used 15 families
 against 13 here; and its p-value threshold may be adjusted rather than raw,
 which would select smaller panels.
 
-Training behaviour supports the last of these. The paper reports a training AUC
-of 0.86. This replication gives 0.922 under DESeq2 and 0.839 under the t-test
-proxy — so neither pipeline matches the original's degree of overfitting, and
-the one that selects fewer genes is the closer match.
+Training behaviour does **not** discriminate between them. Compared
+like-for-like on LASSO alone, this replication gives a mean training AUC of
+0.843 under DESeq2 and 0.839 under the t-test, against the paper's 0.86. Both
+reproduce the original's degree of overfitting closely, so the training numbers
+offer no evidence about which selection rule the paper used.
 
 Per family:
 
-| Family | Mean | Best split |
-|---|---|---|
-| pam (nearest shrunken centroids) | 0.621 | 0.708 |
-| naive bayes | 0.611 | 0.727 |
-| c5 tree | 0.596 | 0.777 |
-| extratrees | 0.594 | 0.731 |
-| random forest | 0.590 | 0.732 |
-| svm rbf | 0.587 | 0.757 |
-| glmnet lasso | 0.580 | 0.719 |
-| glmnet ridge | 0.578 | 0.716 |
-| knn | 0.577 | 0.759 |
-| **nnet** | **0.565** | **0.810** |
-| rpart | 0.546 | 0.703 |
-| lda | 0.542 | 0.718 |
-| svm linear | 0.519 | 0.718 |
+Per family, DESeq2 run:
 
-The family that produced the maximum is **below average by mean**
-(fourth-lowest of thirteen, 0.565) and **among the highest in variance**
-(third-highest, sd 0.081), while the two best families by mean — nearest
-shrunken centroids and naive Bayes — peak at 0.708 and 0.727. Selecting on the
-maximum does not find the best model; it favours a noisier one. The paper's winner was GLMNET Lasso and
+| Family | Mean | SD | Best split |
+|---|---|---|---|
+| glmnet ridge | 0.632 | 0.059 | 0.763 |
+| pam (nearest shrunken centroids) | 0.626 | 0.064 | 0.768 |
+| naive bayes | 0.613 | 0.075 | 0.768 |
+| **svm linear** | 0.607 | 0.071 | **0.774** |
+| lda | 0.606 | 0.065 | 0.757 |
+| nnet | 0.603 | 0.065 | 0.749 |
+| extratrees | 0.599 | 0.064 | 0.744 |
+| svm rbf | 0.598 | 0.060 | 0.732 |
+| random forest | 0.587 | 0.059 | 0.735 |
+| glmnet lasso | 0.586 | 0.060 | 0.705 |
+| knn | 0.575 | 0.067 | 0.753 |
+| c5 tree | 0.565 | 0.061 | 0.727 |
+| rpart | 0.523 | 0.075 | 0.743 |
+
+**The winning family is not the best family.** In the DESeq2 run the maximum
+came from linear SVM, which ranks tenth of thirteen by mean (above average) and
+third in variance; the best family by mean, ridge regression, peaks lower at
+0.763. In the t-test run the maximum came from a neural net instead. Which
+family tops a search of this size is unstable between runs, and in neither case
+is it the family that performs best on average — which is what makes a reported
+maximum a poor estimate of what the method does. The paper's winner was GLMNET Lasso and
 this replication's was a neural net — which family wins is close to a coin toss.
 
 ![AUC distribution against the reported value](selection_bias_gse293840.png)
@@ -163,9 +174,9 @@ Right: each family's mean and best split in the DESeq2 run.*
 - 13 families against the paper's 15, and fixed hyperparameters where the paper
   grid-searched each one. This search was therefore **less** extensive than the
   original, which is part of why its maximum is lower.
-- Neither selection method reproduces the paper's training AUC of 0.86 (0.922
-  under DESeq2, 0.839 under the t-test), so some element of the original
-  pipeline is still unmatched.
+- Training AUC does replicate (0.843 under DESeq2, 0.839 under the t-test,
+  against the paper's 0.86, compared like-for-like on LASSO), so the gap is in
+  test performance alone.
 - Leave-one-site-out rows have small test sets and, for the Ithaca row, a small
   training set. They are suggestive together, not individually conclusive.
 - SHAP or coefficient-level biomarker claims from the original have not been
