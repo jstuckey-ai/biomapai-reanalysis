@@ -9,8 +9,9 @@ Three related pieces of work:
    cohort, plus a blood metabolome benchmark, with participant-level and
    leave-one-cohort-out validation throughout.
 3. **A reanalysis of GSE293840** (Gardella et al., *PNAS* 2025), whose reported
-   diagnostic AUC of 0.81 turns out to be the maximum of a ~1,500-fit search
-   over a distribution centred at 0.578 — see [REPORT_GSE293840.md](REPORT_GSE293840.md).
+   diagnostic AUC of 0.81 sits far above what its own design yields: mean 0.594
+   over 1,300 fits, maximum 0.774, with no transfer to a held-out collection
+   site — see [REPORT_GSE293840.md](REPORT_GSE293840.md).
 
 Everything here downloads its own data from public sources and runs end to end.
 No data is redistributed.
@@ -203,17 +204,17 @@ an unseen site — and leave-one-site-out gives 0.427 to 0.546, at or below chan
 **The 0.81 is the best of 15 model families across 100 splits.** Replicating the
 design with 13 families across 100 splits (1,274 fits):
 
-| | |
-|---|---|
-| Mean test AUC | 0.578 |
-| Maximum | **0.810** |
-| Fits reaching >= 0.81 | 1 of 1,274 |
+| | DESeq2 | t-test proxy |
+|---|---|---|
+| Fits | 1,300 | 1,274 |
+| Mean test AUC | **0.594** | 0.578 |
+| Maximum | **0.774** | 0.810 |
+| Fits reaching >= 0.81 | **0 of 1,300** | 1 of 1,274 |
 
-A LASSO-only run over the same splits gives mean training AUC 0.839 against the
-paper's 0.86: training performance replicates, test performance does not. The
-family producing the maximum is below average by mean (fourth-lowest of
-thirteen) and among the highest in variance (third-highest) — selecting on the
-maximum favours a noisier model, not a better one.
+Under the selection method the paper actually used, nothing in 1,300 fits
+reaches 0.81. So selection over a large search explains most of the gap — it
+moves the expected result from ~0.59 to ~0.77 — but not all of it. This
+reanalysis does not reproduce 0.81, and says so.
 
 ![AUC distribution](selection_bias_gse293840.png)
 

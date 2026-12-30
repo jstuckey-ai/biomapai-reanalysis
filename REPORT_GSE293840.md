@@ -87,25 +87,40 @@ based on the highest test AUC-ROC."* The figure is therefore the best of 15
 model families across 100 Monte Carlo splits — roughly 1,500 fits — reported
 with a 95% CI that takes no account of having been selected that way.
 
-Replicating the design with 13 model families across 100 splits (1,274
-successful fits):
+Replicating the design with 13 model families across 100 splits, under two
+feature-selection methods: a Welch t-test on log-CPM, and the negative-binomial
+Wald test (PyDESeq2) that the paper's "base mean" language implies.
 
-| | |
-|---|---|
-| Mean test AUC | **0.578** |
-| Median | 0.580 |
-| **Maximum** | **0.810** |
-| Fits reaching >= 0.81 | **1 of 1,274 (0.1%)** |
-| Fits reaching >= 0.75 | 6 |
+| | DESeq2 (as the paper used) | t-test proxy |
+|---|---|---|
+| Fits | 1,300 | 1,274 |
+| Mean test AUC | **0.594** | 0.578 |
+| Median | 0.594 | 0.580 |
+| **Maximum** | **0.774** | 0.810 |
+| Fits reaching >= 0.81 | **0 of 1,300** | 1 of 1,274 |
+| Fits reaching >= 0.78 | 0 | — |
+| Fits reaching >= 0.75 | 11 | 6 |
+| Mean training AUC | 0.922 | 0.839 |
 
-A search at the same scale produces a maximum of 0.810 — the reported value —
-from a distribution centred at 0.578.
+**The authoritative row is the DESeq2 one.** Over 1,300 fits with the selection
+method the paper actually used, nothing reaches 0.81 and the maximum is 0.774.
+The 0.810 obtained under the t-test proxy came from smaller, noisier gene panels
+(median 138 genes against 224), which widen the tail.
 
-A separate LASSO-only run over the same 100 splits (98 with enough selected
-genes) gives mean **training** AUC 0.839 against the paper's 0.86, with mean
-test AUC 0.577 and a maximum of 0.724. Training performance replicates; test
-performance does not. Training AUC was not recorded for the 13-family search
-above.
+So selection over a large search explains most of the gap but not all of it. A
+search at the paper's scale moves the expected result from about 0.59 to about
+0.77; the remaining ~0.04 to 0.81 is unexplained by this replication.
+
+Three candidate explanations for the residual, none tested here: the paper
+grid-searched hyperparameters within each family, where this replication used
+fixed settings, which would widen its effective search; it used 15 families
+against 13 here; and its p-value threshold may be adjusted rather than raw,
+which would select smaller panels.
+
+Training behaviour supports the last of these. The paper reports a training AUC
+of 0.86. This replication gives 0.922 under DESeq2 and 0.839 under the t-test
+proxy — so neither pipeline matches the original's degree of overfitting, and
+the one that selects fewer genes is the closer match.
 
 Per family:
 
@@ -134,21 +149,23 @@ this replication's was a neural net — which family wins is close to a coin tos
 
 ![AUC distribution against the reported value](selection_bias_gse293840.png)
 
-*1,274 fits replicating the paper's design. Left: the distribution of test AUCs,
-with the mean, the site-only baseline, and the reported 0.81 at the extreme.
-Right: each family's mean against its single best split.*
+*Both replications of the paper's design. Left: 1,274 t-test-selected and 1,300
+DESeq2-selected fits, against the site-only baseline and the reported 0.81.
+Right: each family's mean and best split in the DESeq2 run.*
 
 ---
 
 ## Caveats on this reanalysis
 
-- The paper's feature selection uses DESeq2 ("base mean"). This replication uses
-  a median-of-ratios base mean with a Welch t-test on log-CPM as a proxy.
-  Training AUC replicates closely (0.839 vs 0.86), which suggests the proxy is
-  reasonable, but it is not the same test.
-- 13 families against the paper's 15, and mostly fixed hyperparameters where the
-  paper grid-searched each one. This search was therefore **less** extensive than
-  the original and still reached 0.810.
+- This reanalysis does **not** reproduce the reported 0.81. Its best claim is
+  that the design's expected output is near 0.59 and its maximum over ~1,300
+  fits is 0.774.
+- 13 families against the paper's 15, and fixed hyperparameters where the paper
+  grid-searched each one. This search was therefore **less** extensive than the
+  original, which is part of why its maximum is lower.
+- Neither selection method reproduces the paper's training AUC of 0.86 (0.922
+  under DESeq2, 0.839 under the t-test), so some element of the original
+  pipeline is still unmatched.
 - Leave-one-site-out rows have small test sets and, for the Ithaca row, a small
   training set. They are suggestive together, not individually conclusive.
 - SHAP or coefficient-level biomarker claims from the original have not been
