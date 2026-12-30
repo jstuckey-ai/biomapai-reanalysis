@@ -97,11 +97,15 @@ successful fits):
 | **Maximum** | **0.810** |
 | Fits reaching >= 0.81 | **1 of 1,274 (0.1%)** |
 | Fits reaching >= 0.75 | 6 |
-| Mean **training** AUC | 0.839 (paper reports 0.86) |
 
-The training number replicates closely; the test number does not. A search at
-the same scale produces a maximum of 0.810 — the reported value — from a
-distribution centred at 0.578.
+A search at the same scale produces a maximum of 0.810 — the reported value —
+from a distribution centred at 0.578.
+
+A separate LASSO-only run over the same 100 splits (98 with enough selected
+genes) gives mean **training** AUC 0.839 against the paper's 0.86, with mean
+test AUC 0.577 and a maximum of 0.724. Training performance replicates; test
+performance does not. Training AUC was not recorded for the 13-family search
+above.
 
 Per family:
 
@@ -121,9 +125,11 @@ Per family:
 | lda | 0.542 | 0.718 |
 | svm linear | 0.519 | 0.718 |
 
-The family that produced the maximum is the **second-worst by average** and has
-the **highest variance** (sd 0.081). Selecting on the maximum does not find the
-best model; it finds the noisiest one. The paper's winner was GLMNET Lasso and
+The family that produced the maximum is **below average by mean**
+(fourth-lowest of thirteen, 0.565) and **among the highest in variance**
+(third-highest, sd 0.081), while the two best families by mean — nearest
+shrunken centroids and naive Bayes — peak at 0.708 and 0.727. Selecting on the
+maximum does not find the best model; it favours a noisier one. The paper's winner was GLMNET Lasso and
 this replication's was a neural net — which family wins is close to a coin toss.
 
 ![AUC distribution against the reported value](selection_bias_gse293840.png)

@@ -208,11 +208,12 @@ design with 13 families across 100 splits (1,274 fits):
 | Mean test AUC | 0.578 |
 | Maximum | **0.810** |
 | Fits reaching >= 0.81 | 1 of 1,274 |
-| Mean training AUC | 0.839 (paper: 0.86) |
 
-The training number replicates; the test number does not. The family producing
-the maximum was the second-worst by average and the highest in variance —
-selecting on the maximum finds the noisiest model, not the best one.
+A LASSO-only run over the same splits gives mean training AUC 0.839 against the
+paper's 0.86: training performance replicates, test performance does not. The
+family producing the maximum is below average by mean (fourth-lowest of
+thirteen) and among the highest in variance (third-highest) — selecting on the
+maximum favours a noisier model, not a better one.
 
 ![AUC distribution](selection_bias_gse293840.png)
 

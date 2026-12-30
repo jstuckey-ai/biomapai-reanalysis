@@ -18,15 +18,17 @@ This script asks three questions of the public data.
 
 Findings (see REPORT_GSE293840.md):
   - Phenotype x site is confounded (chi2 p = 0.0036); site alone gives AUC 0.620.
-  - Within Ithaca alone (108 participants, 51/57): AUC 0.712 [0.628, 0.821].
+  - Within Ithaca alone (108 participants, 51/57): AUC 0.712 over three seeds;
+    the seed-0 out-of-fold estimate is 0.727 [0.628, 0.821].
   - Leave-one-site-out: 0.427-0.546, at or below chance.
   - Replicating the paper's design over 1,274 fits: mean AUC 0.578, max 0.810.
     Exactly 1 of 1,274 fits reaches 0.81.
 
 Note on fidelity: the paper's feature selection uses DESeq2 ("base mean").
 This script uses a median-of-ratios base mean with a Welch t-test on log-CPM as
-a proxy. Training AUC replicates closely (0.839 here vs 0.86 reported), which
-suggests the proxy is reasonable, but it is not identical.
+a proxy. In a LASSO-only run over the same splits, mean training AUC was 0.839
+against the paper's 0.86, which suggests the proxy is reasonable, but it is not
+identical.
 
 Requires gse293840_meta.csv (sample metadata extracted from the GEO record),
 shipped alongside this script. The count matrix is downloaded on first run.
@@ -257,7 +259,8 @@ def replicate_search(logcpm, norm, y, meta, n_splits=100, out_prefix="gse293840"
                 m = mk()
                 m.fit(Z[tr], y[tr])
                 rows.append({"iter": i, "family": name, "n_genes": len(idx),
-                             "auc": roc_auc_score(y[te], m.predict_proba(Z[te])[:, 1])})
+                             "auc": roc_auc_score(y[te], m.predict_proba(Z[te])[:, 1]),
+                             "auc_train": roc_auc_score(y[tr], m.predict_proba(Z[tr])[:, 1])})
             except Exception:
                 pass
         if (i + 1) % 25 == 0:
@@ -275,6 +278,7 @@ def replicate_search(logcpm, norm, y, meta, n_splits=100, out_prefix="gse293840"
           f"AUC {best['auc']:.3f}")
     print(f"  fits >= 0.81: {(a >= 0.81).sum()} of {len(a)} "
           f"({100 * (a >= 0.81).mean():.1f}%)   [paper reports 0.81]")
+    print(f"  mean training AUC across the same fits: {A['auc_train'].mean():.3f}")
     return A
 
 
