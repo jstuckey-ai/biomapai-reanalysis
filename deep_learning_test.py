@@ -170,7 +170,7 @@ def main():
         rows.append(dict(eval="cross_cohort", model=k, auc=auc, lo=lo, hi=hi))
         print(f"  {k:12} AUC={auc:.3f} [{lo:.3f},{hi:.3f}]")
 
-    pd.DataFrame(rows).to_csv("deep_learning_results.csv", index=False)
+    pd.DataFrame(rows).to_csv("results/deep_learning_results.csv", index=False)
     print("\nwrote deep_learning_results.csv")
 
 

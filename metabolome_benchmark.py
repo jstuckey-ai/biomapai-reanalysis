@@ -157,7 +157,7 @@ def main():
     print(f"  pooled PRE  AUC={roc_auc_score(pre.y,pre.p):.3f} (n={len(pre)})")
     print(f"  pooled POST AUC={roc_auc_score(post.y,post.p):.3f} (n={len(post)})")
 
-    pd.DataFrame(rows).to_csv("metabolome_results.csv", index=False)
+    pd.DataFrame(rows).to_csv("results/metabolome_results.csv", index=False)
     print("\nwrote metabolome_results.csv")
     print("reference, gut benchmark: CatBoost mean AUC 0.746 across four cohorts")
 

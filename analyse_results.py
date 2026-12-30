@@ -21,7 +21,7 @@ ORDER = ["immune", "quest", "kegg", "specie", "metabolome"]
 
 # ---------------------------------------------------------------- load results
 frames = []
-for f in sorted(glob.glob("split_test_*.csv")):
+for f in sorted(glob.glob("results/split_test_*.csv")):
     d = pd.read_csv(f)
     if len(d) >= 60:                 # skip smoke-test leftovers
         frames.append(d)
@@ -101,7 +101,7 @@ if M.icc_median.notna().sum() >= 3:
     print(f"\nSpearman (person-specificity vs leakage drop): rho={rho:.3f} p={prho:.3g}")
 else:
     rho, prho = np.nan, np.nan
-M.to_csv("summary_by_layer.csv", index=False)
+M.to_csv("results/summary_by_layer.csv", index=False)
 
 # ------------------------------------------------------------------- figure
 # Shows: Leakage by omics layer: dumbbell plot, AUC across, five layers down,
@@ -155,7 +155,7 @@ ax.text(0.995, len(S) - 0.75, "drop", transform=ax.get_yaxis_transform(),
         ha="right", va="center", fontsize=7, color=GREY, style="italic")
 ax.text(0.01, 0.98, "higher = better \u2192", transform=ax.transAxes,
         fontsize=7, color=GREY, ha="left", va="top")
-fig.savefig("leakage_by_layer.png")
+fig.savefig("figures/leakage_by_layer.png")
 plt.close(fig)
 print("\nwrote leakage_by_layer.png")
 
@@ -184,7 +184,7 @@ report = f"""# Repeat-sample leakage in the BioMapAI ME/CFS classifier
 > and their per-fold rows were transcribed into this folder; their `n_subj_test` column is empty
 > as a result. The resume key now includes the layer, so re-running `--layer immune` against the
 > existing file would skip every fold; to regenerate from scratch pass a new output path, e.g.
-> `--layer immune --out split_test_immune_rerun.csv`.
+> `--layer immune --out results/split_test_immune_rerun.csv`.
 
 ## Summary
 
@@ -207,7 +207,7 @@ batch 64, Adam 5e-4, L2 8e-3), 3 balanced resamples x 5 folds = 15 folds per sch
 |---|---|---|---|---|---|---|
 {tbl}
 
-![Leakage by layer](leakage_by_layer.png)
+![Leakage by layer](../figures/leakage_by_layer.png)
 
 Mean AUC under each split scheme, with 95% confidence intervals of the mean over
 15 folds. Layers ordered by the size of the drop.
@@ -276,6 +276,6 @@ python biomapai_split_test.py --layer immune     # and quest, specie, metabolome
 python analyse_results.py
 ```
 """
-open("REPORT.md", "w").write(report)
+open("reports/REPORT.md", "w").write(report)
 print("wrote REPORT.md")
 print("wrote summary_by_layer.csv")

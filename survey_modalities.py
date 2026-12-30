@@ -33,7 +33,7 @@ for i,(acc,title) in enumerate(studies.items(),1):
 if not rows:
     print("NO DATA RETURNED"); raise SystemExit
 R=pd.DataFrame(rows).sort_values("n",ascending=False)
-R.to_csv("ena_mecfs_modalities.csv",index=False)
+R.to_csv("results/ena_mecfs_modalities.csv",index=False)
 print("\n"+R.to_string(index=False))
 print("\nruns by assay type:")
 print(R.groupby("strategy").n.agg(["sum","count"]).sort_values("sum",ascending=False).to_string())

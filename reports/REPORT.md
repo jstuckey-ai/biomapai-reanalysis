@@ -38,7 +38,7 @@ batch 64, Adam 5e-4, L2 8e-3), 3 balanced resamples x 5 folds = 15 folds per sch
 | Gut species | 118 | 0.705 [0.675, 0.734] | 0.629 [0.589, 0.669] | **0.076** | 0.0031 | 7.6e-06 |
 | Plasma metabolome | 730 | 0.701 [0.675, 0.728] | 0.644 [0.601, 0.688] | **0.057** | 0.026 | 5.6e-06 |
 
-![Leakage by layer](leakage_by_layer.png)
+![Leakage by layer](../figures/leakage_by_layer.png)
 
 Mean AUC under each split scheme, with 95% confidence intervals of the mean over
 15 folds. Layers ordered by the size of the drop.

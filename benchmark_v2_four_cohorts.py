@@ -132,7 +132,7 @@ def main():
          "3 cohorts (520 species)", rows)
 
     R = pd.DataFrame(rows)
-    R.to_csv("benchmark_v2_results.csv", index=False)
+    R.to_csv("results/benchmark_v2_results.csv", index=False)
     print("\n=== mean AUC by model and setting ===")
     print(R.pivot_table(index="model", columns="setting", values="auc").round(3).to_string())
     print("\nreference, 3 cohorts on the full 904-species space: logreg 0.643, rf 0.735, gbdt 0.669")

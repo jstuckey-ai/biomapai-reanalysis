@@ -11,7 +11,7 @@ Three related pieces of work:
 3. **A reanalysis of GSE293840** (Gardella et al., *PNAS* 2025), whose reported
    diagnostic AUC of 0.81 sits far above what its own design yields: mean 0.594
    over 1,300 fits, maximum 0.774, with no transfer to a held-out collection
-   site — see [REPORT_GSE293840.md](REPORT_GSE293840.md).
+   site — see [REPORT_GSE293840.md](reports/REPORT_GSE293840.md).
 
 Everything here downloads its own data from public sources and runs end to end.
 No data is redistributed.
@@ -219,9 +219,9 @@ reanalysis does not reproduce 0.81, and says so.
 Training AUC does replicate: 0.843 against the paper's 0.86, compared
 like-for-like on LASSO. The gap is in test performance alone.
 
-![AUC distribution](selection_bias_gse293840.png)
+![AUC distribution](figures/selection_bias_gse293840.png)
 
-Full write-up: [REPORT_GSE293840.md](REPORT_GSE293840.md).
+Full write-up: [REPORT_GSE293840.md](reports/REPORT_GSE293840.md).
 
 ---
 

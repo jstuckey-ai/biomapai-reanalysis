@@ -202,7 +202,7 @@ def main():
     print("  (in-sample for training cohorts; read as a direction, not a clean estimate)")
 
     R = pd.DataFrame(rows)
-    R.to_csv("cross_cohort_results.csv", index=False)
+    R.to_csv("results/cross_cohort_results.csv", index=False)
     print("\nwrote cross_cohort_results.csv")
 
 

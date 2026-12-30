@@ -80,7 +80,7 @@ def main():
                   f"{'  (sd across seeds %.3f)' % np.std(aucs) if len(aucs) > 1 else ''}")
 
     R = pd.DataFrame(rows)
-    R.to_csv("gbm_comparison_results.csv", index=False)
+    R.to_csv("results/gbm_comparison_results.csv", index=False)
 
     print("\n=== AUC by model and held-out cohort ===")
     piv = R.pivot_table(index="model", columns="test_cohort", values="auc")

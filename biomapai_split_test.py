@@ -224,10 +224,10 @@ def main():
     ap.add_argument("--epochs", type=int, default=500,
                     help="authors use 500; lower is faster but undertrains")
     ap.add_argument("--data-dir", default="./biomapai_input")
-    ap.add_argument("--out", default=None, help="default: split_test_<layer>.csv")
+    ap.add_argument("--out", default=None, help="default: results/split_test_<layer>.csv")
     args = ap.parse_args()
 
-    out = args.out or f"split_test_{args.layer}.csv"
+    out = args.out or f"results/split_test_{args.layer}.csv"
 
     os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "3")
     import warnings; warnings.filterwarnings("ignore")

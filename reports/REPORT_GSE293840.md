@@ -158,7 +158,7 @@ is it the family that performs best on average — which is what makes a reporte
 maximum a poor estimate of what the method does. The paper's winner was GLMNET Lasso and
 this replication's was a neural net — which family wins is close to a coin toss.
 
-![AUC distribution against the reported value](selection_bias_gse293840.png)
+![AUC distribution against the reported value](../figures/selection_bias_gse293840.png)
 
 *Both replications of the paper's design. Left: 1,274 t-test-selected and 1,300
 DESeq2-selected fits, against the site-only baseline and the reported 0.81.

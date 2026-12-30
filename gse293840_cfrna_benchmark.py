@@ -16,7 +16,7 @@ This script asks three questions of the public data.
    100 Monte Carlo splits. What does the full distribution of that search look
    like?
 
-Findings (see REPORT_GSE293840.md):
+Findings (see reports/REPORT_GSE293840.md):
   - Phenotype x site is confounded (chi2 p = 0.0036); site alone gives AUC 0.620.
   - Within Ithaca alone (108 participants, 51/57): AUC 0.712 over three seeds;
     the seed-0 out-of-fold estimate is 0.727 [0.628, 0.821].
@@ -62,7 +62,7 @@ warnings.filterwarnings("ignore")
 COUNTS_URL = ("https://ftp.ncbi.nlm.nih.gov/geo/series/GSE293nnn/GSE293840/"
               "suppl/GSE293840_raw_counts_all.csv.gz")
 COUNTS_FILE = "cfrna_data/GSE293840_raw_counts_all.csv.gz"
-META_FILE = "gse293840_meta.csv"
+META_FILE = "inputs/gse293840_meta.csv"
 SEEDS = (0, 1, 2)
 
 
@@ -187,7 +187,7 @@ def confounds(meta, y):
     return auc
 
 
-def generic_benchmarks(logcpm, raw, y, site, out_prefix="gse293840"):
+def generic_benchmarks(logcpm, raw, y, site, out_prefix="results/gse293840"):
     keep = (raw >= 10).sum(axis=1) >= 0.2 * raw.shape[1]
     L = logcpm[keep].T
     print(f"\n=== generic models ({keep.sum():,} genes) ===")
@@ -228,7 +228,7 @@ def generic_benchmarks(logcpm, raw, y, site, out_prefix="gse293840"):
     return L
 
 
-def replicate_search(logcpm, norm, y, meta, n_splits=100, out_prefix="gse293840"):
+def replicate_search(logcpm, norm, y, meta, n_splits=100, out_prefix="results/gse293840"):
     """The paper's design: Monte Carlo 70/30 splits balanced on phenotype, sex
     and test site, with differential-expression feature selection inside each
     training set. Reports the whole distribution rather than its maximum."""
@@ -288,7 +288,7 @@ def main():
     confounds(meta, y)
     generic_benchmarks(logcpm, raw, y, meta["test site"].values)
     replicate_search(logcpm, norm, y, meta)
-    print("\ndone. See REPORT_GSE293840.md for the written findings.")
+    print("\ndone. See reports/REPORT_GSE293840.md for the written findings.")
 
 
 if __name__ == "__main__":

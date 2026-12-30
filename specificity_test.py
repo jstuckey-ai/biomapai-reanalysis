@@ -125,7 +125,7 @@ def main():
                              n_pos=len(a), n_neg=len(b)))
 
     R = pd.DataFrame(rows)
-    R.to_csv("specificity_results.csv", index=False)
+    R.to_csv("results/specificity_results.csv", index=False)
     print("\nwrote specificity_results.csv")
 
     key = R[R.comparison == "CFS vs QFS"]

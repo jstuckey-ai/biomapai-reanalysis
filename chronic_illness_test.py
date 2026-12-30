@@ -147,7 +147,7 @@ def main():
     if not rows:
         print("\nno comparisons completed"); return
     R = pd.DataFrame(rows)
-    R.to_csv("chronic_illness_results.csv", index=False)
+    R.to_csv("results/chronic_illness_results.csv", index=False)
     print("\n=== ME/CFS-model AUC separating each disease from its own controls ===")
     print(R.pivot_table(index="disease", columns="model", values="auc").round(3).to_string())
     print("\nreference: ME/CFS vs healthy, unseen cohort = 0.765 (random forest)")
