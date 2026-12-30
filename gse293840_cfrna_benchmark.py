@@ -21,8 +21,12 @@ Findings (see reports/REPORT_GSE293840.md):
   - Within Ithaca alone (108 participants, 51/57): AUC 0.712 over three seeds;
     the seed-0 out-of-fold estimate is 0.727 [0.628, 0.821].
   - Leave-one-site-out: 0.427-0.546, at or below chance.
-  - Replicating the paper's design over 1,274 fits: mean AUC 0.578, max 0.810.
-    Exactly 1 of 1,274 fits reaches 0.81.
+  - Replicating the paper's design with PyDESeq2 selection (the authoritative
+    run, 1,300 fits): mean AUC 0.594, max 0.774, and no fit reaching 0.81.
+    NOTE: this script implements the faster Welch t-test proxy, which gives
+    mean 0.578 and max 0.810 over 1,274 fits. The DESeq2 run is reported in
+    reports/REPORT_GSE293840.md and its results are in
+    results/gse293840_replication_deseq2_100.csv.
 
 Note on fidelity: the paper's feature selection uses DESeq2 ("base mean").
 This script uses a median-of-ratios base mean with a Welch t-test on log-CPM as
