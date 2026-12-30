@@ -1,6 +1,6 @@
-# ME/CFS multi-cohort benchmark, and a cross-validation issue in BioMapAI
+# ME/CFS machine learning: three validation failures across three labs
 
-Two related pieces of work:
+Three related pieces of work:
 
 1. **A reproduction of [BioMapAI](https://github.com/ohlab/BioMapAI)** (Xiong et al.,
    *Nature Medicine* 2025) showing that its cross-validation splits folds over
@@ -8,6 +8,9 @@ Two related pieces of work:
 2. **An open cross-cohort benchmark** pooling every public ME/CFS gut metagenome
    cohort, plus a blood metabolome benchmark, with participant-level and
    leave-one-cohort-out validation throughout.
+3. **A reanalysis of GSE293840** (Gardella et al., *PNAS* 2025), whose reported
+   diagnostic AUC of 0.81 turns out to be the maximum of a ~1,500-fit search
+   over a distribution centred at 0.578 — see [REPORT_GSE293840.md](REPORT_GSE293840.md).
 
 Everything here downloads its own data from public sources and runs end to end.
 No data is redistributed.
@@ -182,6 +185,41 @@ exist in usable public form.
 
 ---
 
+## 3. Cell-free RNA: a reported 0.81 that is a search maximum
+
+[Gardella et al., *PNAS* 2025](https://doi.org/10.1073/pnas.2507345122) report a
+test-set AUC of 0.81 for diagnosing ME/CFS from plasma cell-free RNA in 93 cases
+and 75 controls (GSE293840).
+
+Their fold hygiene is correct — feature selection inside each training set,
+splits balanced on phenotype, sex and site, a label-permutation control — so the
+leakage issue above does not apply. Two other things do.
+
+**Phenotype is confounded with collection site** (chi-square p = 0.0036; Los
+Angeles is 82% cases against Ithaca's 47%). Site alone predicts phenotype at
+**AUC 0.620**. Because every split is site-balanced, no split tests transfer to
+an unseen site — and leave-one-site-out gives 0.427 to 0.546, at or below chance.
+
+**The 0.81 is the best of 15 model families across 100 splits.** Replicating the
+design with 13 families across 100 splits (1,274 fits):
+
+| | |
+|---|---|
+| Mean test AUC | 0.578 |
+| Maximum | **0.810** |
+| Fits reaching >= 0.81 | 1 of 1,274 |
+| Mean training AUC | 0.839 (paper: 0.86) |
+
+The training number replicates; the test number does not. The family producing
+the maximum was the second-worst by average and the highest in variance —
+selecting on the maximum finds the noisiest model, not the best one.
+
+![AUC distribution](selection_bias_gse293840.png)
+
+Full write-up: [REPORT_GSE293840.md](REPORT_GSE293840.md).
+
+---
+
 ## Running it
 
 ```bash
@@ -197,6 +235,7 @@ python metabolome_benchmark.py                  # blood benchmark + exercise eff
 python specificity_test.py                      # ME/CFS vs Q-fever fatigue
 python chronic_illness_test.py                  # vs MS, Parkinson's, IBD, RA
 python deep_learning_test.py                    # MLP, pathway-ordered CNN
+python gse293840_cfrna_benchmark.py              # cell-free RNA: confounds + search distribution
 ```
 
 Each script downloads what it needs on first run.

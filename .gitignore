@@ -3,6 +3,7 @@ cohort_data/
 biomapai_input/
 cmd_data/
 metab_data/
+cfrna_data/
 pacs_meta/
 *.rda
 *.sqlite3
