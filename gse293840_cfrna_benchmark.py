@@ -20,13 +20,14 @@ Findings (see reports/REPORT_GSE293840.md):
   - Phenotype x site is confounded (chi2 p = 0.0036); site alone gives AUC 0.620.
   - Within Ithaca alone (108 participants, 51/57): AUC 0.712 over three seeds;
     the seed-0 out-of-fold estimate is 0.727 [0.628, 0.821].
+  - Within Ithaca, sequencing depth alone gives 0.676 (cases are shallower,
+    p = 0.0017), so the within-site figure above may partly reflect depth.
   - Leave-one-site-out: 0.427-0.546, at or below chance.
   - Replicating the paper's design with PyDESeq2 selection (the authoritative
     run, 1,300 fits): mean AUC 0.594, max 0.774, and no fit reaching 0.81.
     NOTE: this script implements the faster Welch t-test proxy, which gives
-    mean 0.578 and max 0.810 over 1,274 fits. The DESeq2 run is reported in
-    reports/REPORT_GSE293840.md and its results are in
-    results/gse293840_replication_deseq2_100.csv.
+    mean 0.578 and max 0.810 over 1,274 fits. The DESeq2 run is in
+    gse293840_deseq2_search.py and is reported in reports/REPORT_GSE293840.md.
 
 Note on fidelity: the paper's feature selection uses DESeq2 ("base mean").
 This script uses a median-of-ratios base mean with a Welch t-test on log-CPM as
@@ -173,6 +174,25 @@ def cv_auc(Xm, ym, models=GENERIC, seeds=SEEDS, k=5):
 
 # ----------------------------------------------------------------- analyses
 
+def depth_baseline(raw, y, site, out="results/gse293840_depth_baseline.csv"):
+    """Does total sequencing depth alone predict diagnosis? Two-sided: an AUC
+    below 0.5 means cases were sequenced less deeply, and is also shown flipped."""
+    depth, y, site = raw.sum(axis=0), np.asarray(y), np.asarray(site)
+    rows = []
+    for name in ["all sites", *np.unique(site)]:
+        k = np.ones(len(y), bool) if name == "all sites" else site == name
+        a, b = depth[k][y[k] == 1], depth[k][y[k] == 0]
+        auc = roc_auc_score(y[k], depth[k])
+        rows.append({"scope": name, "case": len(a), "ctrl": len(b),
+                     "median_depth_case": np.median(a), "median_depth_ctrl": np.median(b),
+                     "auc": round(auc, 4), "auc_either_direction": round(max(auc, 1 - auc), 4),
+                     "p_two_sided": round(stats.mannwhitneyu(a, b).pvalue, 5)})
+    D = pd.DataFrame(rows)
+    D.to_csv(out, index=False)
+    print("\n=== sequencing depth alone ===\n" + D.to_string(index=False))
+    return D
+
+
 def confounds(meta, y):
     print("\n=== phenotype confounding ===")
     for v in ["batch", "test site", "sex"]:
@@ -290,6 +310,7 @@ def main():
     X, y, meta = load()
     raw, logcpm, norm = normalise(X)
     confounds(meta, y)
+    depth_baseline(raw, y, meta["test site"].values)
     generic_benchmarks(logcpm, raw, y, meta["test site"].values)
     replicate_search(logcpm, norm, y, meta)
     print("\ndone. See reports/REPORT_GSE293840.md for the written findings.")

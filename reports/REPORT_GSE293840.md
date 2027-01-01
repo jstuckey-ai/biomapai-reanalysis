@@ -80,6 +80,14 @@ sites. Each row is individually weak — Los Angeles has 5 controls, and the
 Ithaca row trains on only 60 samples — but three sites and three models give a
 consistent picture.
 
+## Sequencing depth alone
+
+Within Ithaca, cases were sequenced less deeply than controls, and total depth
+alone separates them at **AUC 0.676** (two-sided p = 0.0017). Over all 168
+participants the figure is 0.574 (p = 0.10). The generic models reach 0.658 to
+0.712 within Ithaca, so those results cannot be told apart from a difference in
+depth. Values for each site are in `results/gse293840_depth_baseline.csv`.
+
 ## 3. The reported 0.81 is the maximum of a search
 
 The paper states: *"We highlight one particularly promising model identified
@@ -129,8 +137,6 @@ like-for-like on LASSO alone, this replication gives a mean training AUC of
 reproduce the original's degree of overfitting closely, so the training numbers
 offer no evidence about which selection rule the paper used.
 
-Per family:
-
 Per family, DESeq2 run:
 
 | Family | Mean | SD | Best split |
@@ -150,8 +156,7 @@ Per family, DESeq2 run:
 | rpart | 0.523 | 0.075 | 0.743 |
 
 **The winning family is not the best family.** In the DESeq2 run the maximum
-came from linear SVM, which ranks tenth of thirteen by mean (above average) and
-third in variance; the best family by mean, ridge regression, peaks lower at
+came from linear SVM, which ranks fourth of thirteen by mean; the best family by mean, ridge regression, peaks lower at
 0.763. In the t-test run the maximum came from a neural net instead. Which
 family tops a search of this size is unstable between runs, and in neither case
 is it the family that performs best on average — which is what makes a reported

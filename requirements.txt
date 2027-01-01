@@ -1,6 +1,6 @@
 # Pinned to the versions these results were produced with.
 # Python 3.11 on macOS (Apple silicon); TensorFlow needs >=2.16 for this platform.
-# pydeseq2 is required only by gse293840_cfrna_benchmark.py.
+# pydeseq2 is required only by gse293840_deseq2_search.py. It was run with pandas 2.3.3.
 
 numpy==2.4.6
 pandas==3.1.2
@@ -14,4 +14,4 @@ xgboost==3.2.0
 torch==2.16.0
 pyreadr==0.5.9
 openpyxl==3.1.5
-pydeseq2  # version not recorded on this machine
+pydeseq2==0.5.4

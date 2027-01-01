@@ -1,0 +1,5 @@
+scope,case,ctrl,median_depth_case,median_depth_ctrl,auc,auc_either_direction,p_two_sided
+all sites,93,75,6062210.0,7706985.0,0.4261,0.5739,0.10035
+"Ithaca, NY",51,57,5333220.0,7895370.0,0.3244,0.6756,0.0017
+"Los Angeles, CA",23,5,9979559.0,4372550.0,0.6696,0.6696,0.26355
+"New York City, NY",19,13,8422739.0,9336268.0,0.4939,0.5061,0.96939

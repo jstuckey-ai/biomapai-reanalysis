@@ -23,8 +23,9 @@ training fold. Not peer reviewed; see [LIMITATIONS.md](LIMITATIONS.md) first.
 
 The scripts download their own data from public sources. Small sample-label and
 file-index tables are included in `inputs/`; no measurements are redistributed.
-One script is missing: the PyDESeq2 version of the GSE293840 search. Its results are
-in `results/`, but the script here runs the t-test version only.
+The PyDESeq2 version of the GSE293840 search was lost and has been rewritten from its
+saved results (`gse293840_deseq2_search.py`). The rewrite gives the same mean (0.594) and
+maximum (0.774) over 1,300 fits, and the same number of selected genes in 98 of 100 splits.
 
 ---
 
@@ -279,9 +280,10 @@ leakage issue above does not apply. Two other things do.
 Angeles is 82% cases against Ithaca's 47%). Site alone predicts phenotype at
 **AUC 0.620**. Because every split is site-balanced, no split tests transfer to
 an unseen site — and leave-one-site-out gives 0.427 to 0.546, at or below chance.
+Within the largest site, Ithaca, sequencing depth alone gives 0.676.
 
 **The 0.81 is the best of 15 model families across 100 splits.** Replicating the
-design with 13 families across 100 splits (1,274 fits):
+design with 13 families across 100 splits:
 
 | | DESeq2 | t-test proxy |
 |---|---|---|
