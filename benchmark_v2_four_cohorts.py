@@ -70,7 +70,7 @@ def load_all():
     if not os.path.exists(dest):
         urllib.request.urlretrieve(url, dest)
     S = species_table(dest).reindex(columns=named).fillna(0.0)
-    A = pd.read_csv("cmd_curation_samples.csv", low_memory=False)
+    A = pd.read_csv("inputs/cmd_sample_labels.csv")
     A = A[A["__study"] == "NagySzakalD_2017"]
     idcol = "sample_id" if "sample_id" in A.columns else A.columns[0]
     lab = A.set_index(idcol)["disease"].astype(str)

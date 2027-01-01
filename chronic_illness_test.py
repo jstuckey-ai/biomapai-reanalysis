@@ -44,6 +44,8 @@ MIN_CASE, MIN_CTRL = 15, 10
 
 
 def cmd_index():
+    if not os.path.exists("eh.sqlite3"):                 # same table, shipped with the repository
+        return pd.read_csv("inputs/cmd_eh_ids.csv")
     c = sqlite3.connect("eh.sqlite3")
     q = """SELECT r.title, rdp.rdatapath, lp.location_prefix FROM resources r
            JOIN rdatapaths rdp ON rdp.resource_id=r.id
@@ -91,7 +93,7 @@ def main():
     print(f"training set: {Xtr.shape[0]} samples, {int(ytr.sum())} ME/CFS / {int((1-ytr).sum())} control")
 
     # ---- which cMD studies have a target disease plus its own controls
-    A = pd.read_csv("cmd_curation_samples.csv", low_memory=False)
+    A = pd.read_csv("inputs/cmd_sample_labels.csv")
     A["disease"] = A["disease"].astype(str)
     idx = cmd_index()
     jobs = []

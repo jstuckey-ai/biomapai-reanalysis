@@ -13,6 +13,11 @@
 > existing file would skip every fold; to regenerate from scratch pass a new output path, e.g.
 > `--layer immune --out split_test_immune_rerun.csv`.
 
+> **Superseded in part.** This report describes the first, five-fold run. A later ten-fold run
+> (`biomapai_network_rerun.py`) puts the immune layer at 0.568 [0.511, 0.628] by participant, and
+> logistic regression gives 0.655 (p = 0.002), so the statement below that the immune layer is
+> indistinguishable from chance no longer holds. See [REBUILT_ANALYSES.md](REBUILT_ANALYSES.md).
+
 ## Summary
 
 BioMapAI's cross-validation splits folds over **samples**, not **participants**. The

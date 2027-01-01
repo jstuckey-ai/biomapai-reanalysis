@@ -56,8 +56,17 @@ housebound or bedbound — are largely absent from every dataset used here.
 - **Their independent-cohort validation is unaffected by this critique** and
   remains the stronger part of the paper. The leakage issue concerns
   cross-validation and held-out splitting only.
-- Four of the five omics layers retain a clear signal under participant-level
-  splitting. Only the immune layer collapses to chance.
+- All five omics layers retain some signal under participant-level splitting. It is
+  modest: 0.57 to 0.65 with their network, 0.57 to 0.71 with logistic regression,
+  against 0.565 for age and sex alone.
+- These reruns score below the published figures even under the published split (immune
+  0.766 against 0.818, combined 0.866 against 0.915). Comparisons here are therefore
+  between arms of the same rerun, never between a rerun and the paper.
+- The feature-selection result uses expected gradients in place of KernelSHAP. It
+  recovers 64 to 71 of the authors' 154 features, so it tests their recipe, not their
+  exact feature list.
+- The authors may have handled either step differently for the published results. They
+  were asked on 1 January 2027; any reply will be reflected here.
 - Reproduced under TensorFlow 2.22 / Keras 3, which required two patches to run
   the authors' code at all: `optimizers.legacy.Adam` no longer exists, and
   their `Normalization` layer is never adapted, which raises under Keras 3.
@@ -65,8 +74,8 @@ housebound or bedbound — are largely absent from every dataset used here.
   to the original.
 - Three balanced resamples per layer, against the authors' 100. Intervals
   reflect that.
-- SHAP-based biomarker rankings have **not** been re-derived under corrected
-  splits. The named biomarkers in the original may or may not survive.
+- The named biomarkers in the original have **not** been tested one by one under
+  corrected splits. They may or may not survive.
 - A third issue was investigated and found to have no effect: `DNN.py`'s
   `predict()` standardises the test fold on its own statistics. Measured impact
   +0.006, p = 0.09 across 150 folds. Reported here so the record is complete,
@@ -84,6 +93,16 @@ housebound or bedbound — are largely absent from every dataset used here.
 - **The central specificity question is unresolved.** Whether the signal marks
   ME/CFS specifically or post-infectious illness generally cannot be settled
   with 31 Q-fever fatigue samples: AUC 0.622, 95% CI [0.497, 0.743].
+
+### GSE130353, exercise, twin and fibromyalgia datasets
+
+- GSE130353 has 10 people per group. Its null result at even sequencing depth does not
+  show that no difference exists, and the separation of both fatigue groups from
+  non-fatigued people with Q-fever antibodies (0.933) is a lead only.
+- The twin result illustrates a known effect of splitting matched pairs. It is not a new
+  finding.
+- Gradient boosting is off by default in `split_tests.py` because it takes hours on full
+  arrays.
 
 ### Blood metabolome benchmark
 
@@ -128,6 +147,8 @@ the rest.
 | A search at the paper's scale reproduces 0.81 exactly | True only under the t-test proxy; DESeq2 reaches 0.774 and nothing hits 0.81 |
 | Selection on the maximum finds the noisiest model | The DESeq2 winner was above average by mean; the supportable claim is only that the winner is never the best family by mean |
 | Smaller gene panels match the paper's training behaviour | Compared a 13-family average against a single-model run; like-for-like, both selection methods give ~0.84 |
+| The immune layer is at chance under participant-level splitting | The ten-fold interval is 0.511 to 0.628, and logistic regression gives 0.655 (p = 0.002) |
+| Monocyte gene expression separates ME/CFS from healthy controls (GSE130353, AUC 0.734) | Sequencing depth alone gives 0.790; at even depth gene expression gives 0.450 (p = 0.60) |
 | The UK ME/CFS Biobank is open without institutional affiliation | Their application page requires institutional support |
 
 ## What would resolve the main open questions
@@ -135,6 +156,8 @@ the rest.
 - **Specificity:** several hundred non-ME/CFS post-infectious fatigue samples,
   profiled on a matching platform. The UK ME/CFS Biobank (which holds multiple
   sclerosis and Long Covid arms under one protocol) is the best candidate.
+- **Whether BioMapAI's published results used these exact steps:** confirmation from the
+  authors.
 - **The residual gap in the GSE293840 replication:** the authors' own code, or
   confirmation of their p-value threshold and hyperparameter grids.
 - **Whether any of this is causal:** genetic data. DecodeME's loci are upstream

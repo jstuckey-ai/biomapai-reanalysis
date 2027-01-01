@@ -1,10 +1,13 @@
-# ME/CFS machine learning: three validation failures across three labs
+# Repeat sampling and full-data feature selection inflate reported ME/CFS classifier performance
 
-Three related pieces of work:
+Reanalyses of public ME/CFS datasets, asking how much of each classifier's reported
+performance survives when people are kept apart and features are chosen inside each
+training fold. Not peer reviewed; see [LIMITATIONS.md](LIMITATIONS.md) first.
 
 1. **A reproduction of [BioMapAI](https://github.com/ohlab/BioMapAI)** (Xiong et al.,
    *Nature Medicine* 2025) showing that its cross-validation splits folds over
-   samples rather than participants, which inflates reported performance.
+   samples rather than participants, and that its combined model's features appear
+   to be ranked on the full dataset. Both raise reported performance.
 2. **An open cross-cohort benchmark** pooling every public ME/CFS gut metagenome
    cohort, plus a blood metabolome benchmark, with participant-level and
    leave-one-cohort-out validation throughout.
@@ -12,9 +15,14 @@ Three related pieces of work:
    diagnostic AUC of 0.81 sits far above what its own design yields: mean 0.594
    over 1,300 fits, maximum 0.774, with no transfer to a held-out collection
    site — see [REPORT_GSE293840.md](reports/REPORT_GSE293840.md).
+4. **Checks on four more GEO datasets**: a Q-fever fatigue comparison, an exercise
+   study, a twin study and a fibromyalgia study — see
+   [REBUILT_ANALYSES.md](reports/REBUILT_ANALYSES.md).
 
-Everything here downloads its own data from public sources and runs end to end.
-No data is redistributed.
+The scripts download their own data from public sources. Small sample-label and
+file-index tables are included in `inputs/`; no measurements are redistributed.
+One script is missing: the PyDESeq2 version of the GSE293840 search. Its results are
+in `results/`, but the script here runs the t-test version only.
 
 ---
 
@@ -26,7 +34,21 @@ participant across timepoints, so one participant's samples can land on both
 sides of a split — the model can be tested on a person it was trained on.
 
 Re-running the authors' own network on their own published inputs, changing only
-the split to `StratifiedGroupKFold(groups=participant)`:
+the split to `StratifiedGroupKFold(groups=participant)`, with ten folds as in the
+paper and three balanced resamples:
+
+| Omics layer | By sample | By participant [95% CI] | Drop [95% CI] |
+|---|---|---|---|
+| Immune cells | 0.766 | 0.568 [0.511, 0.628] | **0.198** [0.144, 0.253] |
+| Gut gene families | 0.729 | 0.616 [0.558, 0.676] | 0.113 [0.070, 0.154] |
+| Plasma metabolome | 0.691 | 0.606 [0.548, 0.664] | 0.085 [0.044, 0.126] |
+| Gut species | 0.731 | 0.648 [0.597, 0.703] | 0.084 [0.041, 0.122] |
+| Clinical labs | 0.624 | 0.589 [0.529, 0.636] | 0.035 [-0.004, 0.081] |
+| Combined, authors' 154 features | 0.866 | 0.790 [0.746, 0.837] | 0.076 [0.041, 0.111] |
+
+Intervals resample whole people. Script: `biomapai_network_rerun.py`.
+
+An earlier five-fold run (`biomapai_split_test.py`) gave the same picture:
 
 | Omics layer | Features | Sample-level AUC | Participant-level AUC | Drop |
 |---|---|---|---|---|
@@ -39,8 +61,29 @@ the split to `StratifiedGroupKFold(groups=participant)`:
 Three balanced resamples × 5 folds per layer, the authors' hyperparameters
 throughout (500 epochs, batch 64, Adam 5e-4, L2 8e-3).
 
-Under participant-level splitting the immune layer is no longer distinguishable
-from chance (p = 0.053).
+**The signal that remains is modest but real.** An earlier version of this file said
+the immune layer was indistinguishable from chance. That was wrong: the ten-fold
+interval excludes 0.5, and logistic regression gives 0.655 (permutation p = 0.002,
+labels shuffled between people). Logistic regression by participant gives 0.689 for
+gut species, 0.711 for metabolites, 0.633 for gene families and 0.572 for clinical
+labs (p = 0.046). Age and sex alone give 0.565.
+
+### The combined model's features were chosen with everyone in view
+
+The combined model uses 154 features ranked by SHAP. The published code ranks them
+with networks trained on the full dataset, so the people later used for testing
+helped choose the features. Repeating the whole recipe on identical
+participant-level folds:
+
+| How features were chosen | AUC [95% CI] |
+|---|---|
+| Ranked on all data | 0.803 [0.763, 0.843] |
+| Ranked inside each training fold | 0.658 [0.606, 0.709] |
+| Difference | **0.145** [0.106, 0.187] |
+
+A logistic-regression version of the same test gives 0.815 against 0.705. Expected
+gradients stand in for the authors' KernelSHAP, which is much slower; the ranking
+recovers 64 to 71 of their 154 features.
 
 **The held-out validation splits the same way.** `heldout_10_fold.py` draws its
 held-out set with `random.sample` over sample IDs. Simulating that procedure
@@ -53,7 +96,6 @@ The paper's **independent-cohort validation** applies pretrained models to four
 external cohorts of different people. No splitting is involved, so participant
 overlap cannot apply. That evidence stands.
 
-Four of five layers retain a clear signal under participant-level splitting.
 
 ### A third observation, with no effect
 
@@ -160,7 +202,7 @@ between cohorts better.
 
 ---
 
-## 3. What remains unresolved
+## 3. Is the signal specific to ME/CFS?
 
 **Is the signal specific to ME/CFS, or does it mark post-infectious illness
 generally?**
@@ -181,12 +223,29 @@ training, random forest separates ME/CFS from Q-fever fatigue at
 **AUC 0.622, 95% CI [0.497, 0.743]** — underpowered, and consistent with anything
 from no separation to moderate.
 
+A second Q-fever dataset (monocyte RNA, GSE130353, 10 people per group) does not
+settle it either. **Sequencing depth alone separates ME/CFS from healthy controls at
+AUC 0.790**, and once depth is evened out gene expression gives 0.450 (p = 0.60).
+Both fatigue groups do separate from people with Q-fever antibodies but no fatigue
+(0.933), which is a lead for a larger study, not a finding.
+
 Settling it needs a few hundred non-ME/CFS post-infectious fatigue samples. None
-exist in usable public form.
+were found in usable public form.
+
+### Three smaller checks
+
+| Dataset | By sample | By person or pair |
+|---|---|---|
+| Exercise study, GSE128078 | 0.759 | 0.443 [0.252, 0.643] |
+| Discordant twins, GSE16059 | 0.206 | 0.446 [0.352, 0.540] |
+| Fibromyalgia, GSE67311 (one sample each) | 0.601 | 0.577 [0.486, 0.667] |
+
+Matched pairs fail in the opposite direction: splitting a twin pair pushes AUC
+*below* 0.5, because the training twin carries the opposite label.
 
 ---
 
-## 3. Cell-free RNA: a reported 0.81 that is a search maximum
+## 4. Cell-free RNA: a reported 0.81 near the top of a search
 
 [Gardella et al., *PNAS* 2025](https://doi.org/10.1073/pnas.2507345122) report a
 test-set AUC of 0.81 for diagnosing ME/CFS from plasma cell-free RNA in 93 cases
@@ -231,7 +290,12 @@ Full write-up: [REPORT_GSE293840.md](reports/REPORT_GSE293840.md).
 python -m venv venv && source venv/bin/activate
 pip install -r requirements.txt
 
-python biomapai_split_test.py --layer immune    # also quest, specie, metabolome, kegg
+python biomapai_network_rerun.py run --workers 12   # ten-fold and feature-selection tests
+python biomapai_network_rerun.py summary
+python biomapai_checks.py                       # permutation tests, age and sex baseline
+python gse130353_specificity.py                 # Q-fever comparison, sequencing depth
+python split_tests.py                           # exercise, twins, fibromyalgia
+python biomapai_split_test.py --layer immune    # earlier five-fold run; also quest, specie, metabolome, kegg
 python analyse_results.py                       # figure + report
 python cross_cohort_benchmark.py                # leave-one-cohort-out, 3 cohorts
 python benchmark_v2_four_cohorts.py             # 4 cohorts, feature-space check
@@ -256,7 +320,8 @@ Each script downloads what it needs on first run.
 - The MetaPhlAn3 cohort is bridged by restricting to the 520 species without an
   SGB identifier, which carry ~92% of total abundance. Results on 520 vs 904
   species differ by under 0.02 AUC.
-- SHAP biomarker rankings have not been re-derived under corrected splits.
+- Feature rankings were re-derived inside each fold for the combined model only, using
+  expected gradients. The authors' named biomarkers have not been tested one by one.
 
 ## Data sources
 
