@@ -1,0 +1,6 @@
+test,auc,lo,hi,age_alone,sex_alone,strongest_nuisance,nuisance_auc
+"LC vs HC, cross-validated",0.80988,0.64197,0.9449,0.57593,0.50556,housekeepingGeneScalingFactor,0.5963
+"ME vs HC, cross-validated",0.84524,0.69549,0.96166,0.52579,0.53175,housekeepingGeneScalingFactor,0.75397
+"ME vs LC, cross-validated",0.5873,0.39391,0.78744,0.61667,0.52619,housekeepingGeneScalingFactor,0.7
+"trained on ME vs HC, tested on LC vs unseen HC",0.75278,0.59091,0.91549,,,,
+"trained on LC vs HC, tested on ME vs unseen HC",0.84524,0.6708,0.97351,,,,

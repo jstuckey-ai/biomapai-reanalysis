@@ -18,6 +18,8 @@ training fold. Not peer reviewed; see [LIMITATIONS.md](LIMITATIONS.md) first.
 4. **Checks on four more GEO datasets**: a Q-fever fatigue comparison, an exercise
    study, a twin study and a fibromyalgia study — see
    [REBUILT_ANALYSES.md](reports/REBUILT_ANALYSES.md).
+5. **A first pass over public long COVID blood datasets** (exploratory) — see
+   [LONG_COVID.md](reports/LONG_COVID.md).
 
 The scripts download their own data from public sources. Small sample-label and
 file-index tables are included in `inputs/`; no measurements are redistributed.
@@ -292,6 +294,8 @@ pip install -r requirements.txt
 
 python biomapai_network_rerun.py run --workers 12   # ten-fold and feature-selection tests
 python biomapai_network_rerun.py summary
+python long_covid_tests.py                      # long COVID datasets, first pass
+python long_covid_checks.py                     # controls and transfer between datasets
 python biomapai_checks.py                       # permutation tests, age and sex baseline
 python gse130353_specificity.py                 # Q-fever comparison, sequencing depth
 python split_tests.py                           # exercise, twins, fibromyalgia

@@ -1,0 +1,10 @@
+check,comparison,samples,people,n_first,n_second,auc,lo,hi,auc_50_random_genes,best_quality_measure_alone
+of interest,GSE295721: long COVID vs healthy,203,203,176,27,0.99242,0.976,1.0,0.87153,0.69676
+of interest,GSE295721: long COVID vs recovered,194,194,176,18,0.99895,0.99603,1.0,0.88288,0.61016
+negative control,GSE295721: long COVID main group vs long COVID trajectory group,202,198,176,26,0.98944,0.97619,0.99873,0.92422,0.89762
+negative control,GSE295721: long COVID first visit vs follow-up visit,225,182,176,49,0.92621,0.88013,0.96561,0.83794,0.65283
+negative control,"GSE295721: healthy vs recovered, no long COVID in either",45,45,27,18,0.8642,0.75097,0.95601,0.78436,0.80041
+of interest,GSE226260 cohort1: long COVID vs recovered,86,36,72,14,0.93221,0.87132,0.9768,0.76076,0.72718
+of interest,GSE226260 cohort2: long COVID vs recovered,103,38,52,51,0.79663,0.68863,0.89771,0.57552,0.67308
+of interest,GSE270045: long COVID with fatigue vs healthy,36,36,19,17,1.0,1.0,1.0,0.9919,0.5418
+negative control,GSE226260 cohort2: 3-6 months vs over 12 months,68,33,31,37,0.57454,0.45235,0.69889,0.56736,0.68614

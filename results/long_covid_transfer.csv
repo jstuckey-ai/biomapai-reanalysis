@@ -1,0 +1,31 @@
+trained_on,tested_on,auc,lo,hi
+"same dataset, cross-validated","GSE226260 cohort 1, PBMC",0.93915,0.8842,0.981
+"GSE226260 cohort 2, blood","GSE226260 cohort 1, PBMC",0.48214,0.30018,0.67696
+"GSE295721, blood","GSE226260 cohort 1, PBMC",0.46032,0.22171,0.70646
+"GSE270045, blood","GSE226260 cohort 1, PBMC",0.3244,0.15349,0.52405
+"GSE251849, PBMC","GSE226260 cohort 1, PBMC",0.43948,0.22465,0.63459
+the other four pooled,"GSE226260 cohort 1, PBMC",0.35516,0.18749,0.52576
+"same dataset, cross-validated","GSE226260 cohort 2, blood",0.79713,0.69256,0.89232
+"GSE226260 cohort 1, PBMC","GSE226260 cohort 2, blood",0.40799,0.26166,0.56548
+"GSE295721, blood","GSE226260 cohort 2, blood",0.59691,0.47803,0.71712
+"GSE270045, blood","GSE226260 cohort 2, blood",0.54487,0.39717,0.69588
+"GSE251849, PBMC","GSE226260 cohort 2, blood",0.55166,0.42269,0.68217
+the other four pooled,"GSE226260 cohort 2, blood",0.5822,0.47906,0.69545
+"same dataset, cross-validated","GSE295721, blood",0.99027,0.97896,0.99884
+"GSE226260 cohort 1, PBMC","GSE295721, blood",0.49899,0.40179,0.59611
+"GSE226260 cohort 2, blood","GSE295721, blood",0.65645,0.56772,0.73944
+"GSE270045, blood","GSE295721, blood",0.63457,0.55131,0.70605
+"GSE251849, PBMC","GSE295721, blood",0.3991,0.31956,0.48259
+the other four pooled,"GSE295721, blood",0.60808,0.52512,0.68905
+"same dataset, cross-validated","GSE270045, blood",1.0,1.0,1.0
+"GSE226260 cohort 1, PBMC","GSE270045, blood",0.19505,0.05192,0.36533
+"GSE226260 cohort 2, blood","GSE270045, blood",0.37152,0.18572,0.57779
+"GSE295721, blood","GSE270045, blood",0.6904,0.50649,0.85073
+"GSE251849, PBMC","GSE270045, blood",0.0,0.0,0.0
+the other four pooled,"GSE270045, blood",0.46749,0.27425,0.65331
+"same dataset, cross-validated","GSE251849, PBMC",0.55556,0.32808,0.77513
+"GSE226260 cohort 1, PBMC","GSE251849, PBMC",0.48485,0.22495,0.73087
+"GSE226260 cohort 2, blood","GSE251849, PBMC",0.59848,0.34611,0.83333
+"GSE295721, blood","GSE251849, PBMC",0.5,0.27662,0.75759
+"GSE270045, blood","GSE251849, PBMC",0.34848,0.10832,0.61915
+the other four pooled,"GSE251849, PBMC",0.58333,0.34126,0.8
