@@ -1,0 +1,45 @@
+study,test,cases,others,auc,lo,hi,model
+Klein 2023,age alone,99,81,0.68325,0.60681,0.75721,
+Klein 2023,sex alone,99,81,0.5073,0.43828,0.57354,
+Klein 2023,BMI alone,99,81,0.551,0.47374,0.63033,
+Klein 2023,time of day of blood draw alone,99,81,0.62932,0.53787,0.70444,
+Klein 2023,"all features, missing values filled with medians",99,81,0.85605,0.80595,0.90345,knn
+Klein 2023,"all features, missing values filled with medians",99,81,0.93578,0.8903,0.97312,logreg
+Klein 2023,"all features, missing values filled with medians",99,81,0.99275,0.98282,0.99852,rf
+Klein 2023,"NUMBER of missing values alone, no measurements used",99,81,0.80658,0.74398,0.86459,
+Klein 2023,"WHICH values are missing, no measurements used",99,81,0.78046,0.71178,0.84279,logreg
+Klein 2023,fully measured people: number of missing values alone,90,28,0.52083,0.46112,0.58631,
+Klein 2023,"fully measured people, all features",90,28,0.81204,0.7315,0.88344,knn
+Klein 2023,"fully measured people, all features",90,28,0.92553,0.86953,0.9707,logreg
+Klein 2023,"fully measured people, all features",90,28,0.98829,0.97103,1.0,rf
+Klein 2023,fully measured for this segment: cytokines and hormones,98,79,0.93568,0.88504,0.97308,logreg
+Klein 2023,fully measured for this segment: flow cytometry,90,66,0.90668,0.86258,0.94565,logreg
+Klein 2023,fully measured for this segment: viral antibodies,98,38,0.71563,0.62257,0.80324,logreg
+Klein 2023,fully measured for this segment: autoantibodies,98,38,0.69907,0.6045,0.795,logreg
+Klein 2023,cortisol alone,98,79,0.9659,0.93486,0.98711,
+Klein 2023,"cortisol alone, adjusted for time of day (trend fitted in controls)",98,79,0.95983,0.92469,0.98605,
+Klein 2023,"cortisol alone, long COVID vs recovered",98,39,0.9584,0.9202,0.98713,
+Klein 2023,"cortisol alone, long COVID vs healthy",98,40,0.97321,0.9471,0.99266,
+Klein 2023,"NEGATIVE CONTROL: cortisol, recovered vs healthy",39,40,0.50897,0.38298,0.63113,
+Klein 2023,cytokines and hormones without cortisol,98,79,0.90351,0.85098,0.94734,logreg
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, cytokines and hormones",39,40,0.49915,0.37809,0.62045,logreg
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, cytokines and hormones",39,40,0.60385,0.47769,0.72047,rf
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, flow cytometry",29,37,0.43833,0.30784,0.56716,logreg
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, flow cytometry",29,37,0.44734,0.31695,0.58113,rf
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, viral antibodies",13,25,0.49333,0.30456,0.69473,logreg
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, viral antibodies",13,25,0.50359,0.29759,0.69757,rf
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, autoantibodies",13,25,0.61641,0.42614,0.78313,logreg
+Klein 2023,"NEGATIVE CONTROL: recovered vs healthy, autoantibodies",13,25,0.76821,0.58563,0.89731,rf
+Dunstan 2026,"serum, random forest",65,64,0.64397,0.55669,0.73833,rf
+Dunstan 2026,"urine, random forest",65,64,0.67151,0.58122,0.76,rf
+Dunstan 2026,"serum and urine, random forest",65,64,0.69124,0.59796,0.77517,rf
+Dunstan 2026,"panel of 10, ranked on everyone",65,64,0.76833,0.68362,0.8416,elastic net
+Dunstan 2026,"panel of 10, ranked inside each fold",65,64,0.63972,0.55151,0.72175,elastic net
+Dunstan 2026,"panel of 20, ranked on everyone",65,64,0.79462,0.71155,0.86746,elastic net
+Dunstan 2026,"panel of 20, ranked inside each fold",65,64,0.67097,0.57843,0.74968,elastic net
+Dunstan 2026,"panel of 28, ranked on everyone",65,64,0.79151,0.70492,0.86549,elastic net
+Dunstan 2026,"panel of 28, ranked inside each fold",65,64,0.68377,0.59057,0.76379,elastic net
+Dunstan 2026,"panel of 40, ranked on everyone",65,64,0.79333,0.70187,0.8668,elastic net
+Dunstan 2026,"panel of 40, ranked inside each fold",65,64,0.69994,0.60694,0.78077,elastic net
+Dunstan 2026,"SHUFFLED LABELS, panel of 28, ranked on everyone",65,64,0.63944,0.46236,0.75925,elastic net
+Dunstan 2026,"SHUFFLED LABELS, panel of 28, ranked inside each fold",65,64,0.49143,0.36291,0.63656,elastic net

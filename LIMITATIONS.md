@@ -60,11 +60,13 @@ housebound or bedbound — are largely absent from every dataset used here.
   modest: 0.57 to 0.65 with their network, 0.57 to 0.71 with logistic regression,
   against 0.565 for age and sex alone.
 - These reruns score below the published figures even under the published split (immune
-  0.766 against 0.818, combined 0.866 against 0.915). Comparisons here are therefore
-  between arms of the same rerun, never between a rerun and the paper.
+  0.766 against 0.818, combined 0.866 against 0.915). Repeating their exact ten-fold design ten
+  times gave 0.733 and 0.829. The cause is unknown. Their held-out results are reproduced.
+  Comparisons here are between arms of the same rerun, never between a rerun and the paper.
 - The feature-selection result uses expected gradients in place of KernelSHAP. It
   recovers 64 to 71 of the authors' 154 features, so it tests their recipe, not their
-  exact feature list.
+  exact feature list. The two methods agree closely on the immune layer, the only one
+  where KernelSHAP was run. Rankings move more when the network is retrained.
 - The authors may have handled either step differently for the published results. They
   were asked on 1 January 2027; any reply will be reflected here.
 - Reproduced under TensorFlow 2.22 / Keras 3, which required two patches to run

@@ -1,0 +1,22 @@
+layer,comparison,pairs,spearman,shared_of_top30,expected_by_chance
+immune,ours (expected gradients) vs authors' SHAP,3,0.5361,16.4444,2.8939
+immune,"ours vs ours, different seed",3,0.5562,16.1389,2.8939
+immune,authors' SHAP vs authors' alternative networks,3,0.619,27.7222,2.8939
+immune,ours vs authors' alternative networks,9,0.3952,16.2315,2.8939
+immune,"KernelSHAP (l1_reg=aic) vs expected gradients, same network",3,0.9631,27.1944,2.8939
+immune,KernelSHAP (l1_reg=aic) on our network vs authors' SHAP,3,0.5263,16.7778,2.8939
+immune,"KernelSHAP (l1_reg=aic), different seed",3,0.5757,16.7778,2.8939
+immune,"KernelSHAP (l1_reg=False) vs expected gradients, same network",1,0.9679,27.25,2.8939
+immune,KernelSHAP (l1_reg=False) on our network vs authors' SHAP,1,0.5062,18.9167,2.8939
+metabolome,ours (expected gradients) vs authors' SHAP,3,0.3503,12.7222,1.2329
+metabolome,"ours vs ours, different seed",3,0.6532,20.1111,1.2329
+metabolome,authors' SHAP vs authors' alternative networks,3,0.6302,26.1944,1.2329
+metabolome,ours vs authors' alternative networks,9,0.285,11.9167,1.2329
+specie,ours (expected gradients) vs authors' SHAP,3,0.7369,22.5,7.6271
+specie,"ours vs ours, different seed",3,0.7804,23.1944,7.6271
+specie,authors' SHAP vs authors' alternative networks,3,0.5987,25.6667,7.6271
+specie,ours vs authors' alternative networks,9,0.5015,20.9074,7.6271
+kegg,ours (expected gradients) vs authors' SHAP,3,0.6303,15.0556,0.2273
+kegg,"ours vs ours, different seed",3,0.8847,18.3611,0.2273
+kegg,authors' SHAP vs authors' alternative networks,3,0.4718,27.5,0.2273
+kegg,ours vs authors' alternative networks,9,0.3896,14.8981,0.2273

@@ -85,12 +85,30 @@ participant-level folds:
 
 A logistic-regression version of the same test gives 0.815 against 0.705. Expected
 gradients stand in for the authors' KernelSHAP, which is much slower; the ranking
-recovers 64 to 71 of their 154 features.
+recovers 64 to 71 of their 154 features. On the immune layer, both methods applied to the
+same trained network agree closely (rank correlation 0.96, 27 of the top 30 features shared).
+Retraining the network with a new random seed changes the ranking far more (0.56, 16 of 30).
+Script: `biomapai_shap_check.py`, which needs the `shap` package for its `kernel` step.
 
 **The held-out validation splits the same way.** `heldout_10_fold.py` draws its
 held-out set with `random.sample` over sample IDs. Simulating that procedure
 2,000 times per layer, **69–77% of held-out samples share a participant with
 training**.
+
+Repeating that test 50 times each way, with their network (`biomapai_heldout.py`):
+
+| Layer | Published, one draw | By sample | By participant |
+|---|---|---|---|
+| Immune | 0.785 | 0.764 | 0.577 |
+| Gut gene families | 0.691 | 0.738 | 0.607 |
+| Metabolites | 0.764 | 0.736 | 0.630 |
+| Gut species | 0.715 | 0.730 | 0.624 |
+| Clinical labs | 0.65 | 0.622 | 0.580 |
+| Combined, authors' features | 0.823 | 0.869 | 0.785 |
+
+Drawn by sample, the published results are reproduced. Drawn by participant, every average is
+lower. For the combined model, choosing features without the held-out people lowers it from 0.793
+to 0.634. Single draws are noisy: by sample, the immune layer alone ranges from 0.59 to 0.91.
 
 ### What this does not affect
 
@@ -294,7 +312,11 @@ pip install -r requirements.txt
 
 python biomapai_network_rerun.py run --workers 12   # ten-fold and feature-selection tests
 python biomapai_network_rerun.py summary
+python biomapai_heldout.py run --workers 12         # held-out test, 50 draws each way, about 1 h
+python biomapai_heldout.py summary
 python long_covid_tests.py                      # long COVID datasets, first pass
+python long_covid_to_mecfs.py                   # long COVID models tested on ME/CFS
+python long_covid_published.py                  # two published long COVID classifiers rebuilt
 python long_covid_checks.py                     # controls and transfer between datasets
 python biomapai_checks.py                       # permutation tests, age and sex baseline
 python gse130353_specificity.py                 # Q-fever comparison, sequencing depth
